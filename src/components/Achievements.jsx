@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import ieltsImg from "../assets/achievements/ielts.jpg";
 import satImg from "../assets/achievements/Sat.png";
-import pennStateImg from "../assets/achievements/pennState.png";
 
 const fadeIn = (delay = 0) => ({
   hidden: { opacity: 0, y: 40 },
@@ -27,10 +26,10 @@ const Achievements = () => {
       badgeColor: "#1a6fb5",
       description: t("ach_ielts_desc"),
       stats: [
-        { label: "Listening", value: "7.0" },
-        { label: "Reading", value: "7.5" },
-        { label: "Writing", value: "6.0" },
-        { label: "Speaking", value: "7.5" },
+        { label: "Listening", value: "8.5" },
+        { label: "Reading", value: "8.0" },
+        { label: "Writing", value: "6.5" },
+        { label: "Speaking", value: "7.0" },
       ],
       img: ieltsImg,
       imgPosition: "center 65%", // show the score rows area
@@ -52,22 +51,6 @@ const Achievements = () => {
       img: satImg,
       imgPosition: "top center", // show score header
       pdf: `${process.env.PUBLIC_URL || ""}/src/assets/achievements/akb sat.pdf`,
-    },
-    {
-      id: "pennstate",
-      icon: "🦁",
-      title: t("ach_penn_title"),
-      badge: t("ach_penn_badge"),
-      badgeColor: "#1e3a5f",
-      description: t("ach_penn_desc"),
-      stats: [
-        { label: t("ach_penn_stat1_label"), value: t("ach_penn_stat1_value") },
-        { label: t("ach_penn_stat2_label"), value: t("ach_penn_stat2_value") },
-        { label: t("ach_penn_stat3_label"), value: t("ach_penn_stat3_value") },
-        { label: t("ach_penn_stat4_label"), value: t("ach_penn_stat4_value") },
-      ],
-      img: pennStateImg,
-      imgPosition: "top center", // show the Penn State letterhead
     },
     /* {
       id: "itacademy",

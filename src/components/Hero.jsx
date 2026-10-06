@@ -30,23 +30,60 @@ const Hero = () => {
         <h1 className="title">Akbarshoh Ismatov</h1>
         <p className="section__text__p2">{t("hero_title") || "Frontend Developer"}</p>
         <div className="btn-container">
-          <a href={resume} download="Ismatov Akbarshoh Resume" target="_blank" rel="noreferrer" className="btn btn-color-2 clickable">
+          <motion.a 
+            href={resume} 
+            download="Ismatov Akbarshoh Resume" 
+            target="_blank" 
+            rel="noreferrer" 
+            className="btn btn-color-2 clickable"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
             Download CV
-          </a>
-          <a href="#contact" className="btn btn-color-1 clickable">
+          </motion.a>
+          <motion.a 
+            href="#contact" 
+            className="btn btn-color-1 clickable"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
             {t("contact_title") || "Contact Info"}
-          </a>
+          </motion.a>
         </div>
         <div id="socials-container">
-          <a href="https://t.me/MrAkbarshoh" target="_blank" rel="noreferrer" className="clickable">
+          <motion.a 
+            href="https://t.me/akbarshohi" 
+            target="_blank" 
+            rel="noreferrer" 
+            className="clickable"
+            whileHover={{ scale: 1.2, rotate: 5 }}
+            whileTap={{ scale: 0.9 }}
+            aria-label="Telegram @akbarshohi"
+          >
             <img src={pic13} alt="Telegram" className="icon social-icon clickable" />
-          </a>
-          <a href="https://www.linkedin.com/in/akbarshoh-ismatov-4179b52a8/" target="_blank" rel="noreferrer" className="clickable">
+          </motion.a>
+          <motion.a 
+            href="https://www.linkedin.com/in/akbarshoh-ismatov-4179b52a8/" 
+            target="_blank" 
+            rel="noreferrer" 
+            className="clickable"
+            whileHover={{ scale: 1.2, rotate: -5 }}
+            whileTap={{ scale: 0.9 }}
+            aria-label="LinkedIn"
+          >
             <img src={pic2} alt="LinkedIn" className="icon social-icon clickable" />
-          </a>
-          <a href="https://github.com/Akbarshoh404" target="_blank" rel="noreferrer" className="clickable">
+          </motion.a>
+          <motion.a 
+            href="https://github.com/Akbarshoh404" 
+            target="_blank" 
+            rel="noreferrer" 
+            className="clickable"
+            whileHover={{ scale: 1.2, rotate: 5 }}
+            whileTap={{ scale: 0.9 }}
+            aria-label="GitHub"
+          >
             <img src={pic3} alt="Github" className="icon social-icon clickable" />
-          </a>
+          </motion.a>
         </div>
       </motion.div>
     </section>
