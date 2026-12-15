@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import ieltsImg from "../assets/achievements/ielts.jpg";
-import satImg from "../assets/achievements/Sat.png";
+import ieltsImg from "../assets/achievements/ielts.webp";
+import satImg from "../assets/achievements/Sat.webp";
 
 const fadeIn = (delay = 0) => ({
   hidden: { opacity: 0, y: 40 },
@@ -16,6 +16,18 @@ const fadeIn = (delay = 0) => ({
 const Achievements = () => {
   const { t } = useTranslation();
   const [lightbox, setLightbox] = useState(null); // null | { img, title }
+
+  // While the lightbox is open: freeze page scroll and close on Escape
+  useEffect(() => {
+    if (!lightbox) return;
+    window.lenis?.stop();
+    const onKey = (e) => e.key === "Escape" && setLightbox(null);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      window.lenis?.start();
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [lightbox]);
 
   const achievements = [
     {
@@ -33,7 +45,6 @@ const Achievements = () => {
       ],
       img: ieltsImg,
       imgPosition: "center 65%", // show the score rows area
-      pdf: `${process.env.PUBLIC_URL || ""}/src/assets/achievements/akb ielts.pdf`,
     },
     {
       id: "sat",
@@ -50,7 +61,6 @@ const Achievements = () => {
       ],
       img: satImg,
       imgPosition: "top center", // show score header
-      pdf: `${process.env.PUBLIC_URL || ""}/src/assets/achievements/akb sat.pdf`,
     },
     /* {
       id: "itacademy",
@@ -80,6 +90,10 @@ const Achievements = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightbox(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightbox.title}
+            data-lenis-prevent
           >
             <motion.div
               className="ach-lightbox-content"
@@ -92,6 +106,8 @@ const Achievements = () => {
                 className="ach-lightbox-close clickable"
                 onClick={() => setLightbox(null)}
                 aria-label="Close"
+                type="button"
+                autoFocus
               >
                 ✕
               </button>
@@ -112,7 +128,7 @@ const Achievements = () => {
         viewport={{ once: true, amount: 0.2 }}
       >
         <p className="section__text__p1">{t("ach_subtitle")}</p>
-        <h1 className="title">{t("ach_title")}</h1>
+        <h2 className="title">{t("ach_title")}</h2>
       </motion.div>
 
       <div className="ach-grid">
@@ -136,7 +152,7 @@ const Achievements = () => {
               </span>
             </div>
 
-            <h2 className="ach-card-title">{item.title}</h2>
+            <h3 className="ach-card-title">{item.title}</h3>
             <p className="ach-card-desc">{item.description}</p>
 
             {/* Score Grid */}
@@ -151,21 +167,24 @@ const Achievements = () => {
 
             {/* Certificate Preview / Placeholder */}
             {item.img ? (
-              <div
+              <button
+                type="button"
                 className="ach-cert-preview clickable"
                 onClick={() => setLightbox({ img: item.img, title: item.title })}
-                title={t("ach_view_cert")}
+                aria-label={`${t("ach_view_cert")}: ${item.title}`}
               >
                 <img
                   src={item.img}
-                  alt={item.title}
+                  alt=""
                   className="ach-cert-thumb"
+                  loading="lazy"
+                  decoding="async"
                   style={{ objectPosition: item.imgPosition || "top center" }}
                 />
                 <div className="ach-cert-overlay">
                   <span>🔍 {t("ach_view_cert")}</span>
                 </div>
-              </div>
+              </button>
             ) : (
               <div className="ach-cert-placeholder">
                 <span className="ach-cert-placeholder-icon">📜</span>

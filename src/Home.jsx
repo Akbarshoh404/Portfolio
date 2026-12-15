@@ -1,4 +1,3 @@
-
 import React from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -13,12 +12,14 @@ const Home = () => {
   return (
     <>
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Achievements />
-      <Contact />
+      <main id="main">
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Achievements />
+        <Contact />
+      </main>
       <Footer />
     </>
   );

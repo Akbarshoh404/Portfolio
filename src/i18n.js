@@ -22,7 +22,7 @@ const resources = {
       "about_edu_label": "Education",
       "about_edu_school1": "IT-Academy",
       "about_edu_school2": "\"Muhammad Al-Xorazmiy\" School",
-      "about_bio": "Hello! I am a passionate Full Stack Developer from Uzbekistan, 17 years old, with 3+ years of web development experience and 1+ year of mobile development experience. I've worked on diverse projects, refining my skills in creating dynamic, responsive, animated, and user-friendly products across web and mobile.",
+      "about_bio": "Hello! I'm Akbarshoh Ismatov (also written Akbarshox; friends call me Akbar or Akb), a passionate Full Stack Developer from Uzbekistan, 17 years old, with 3+ years of web development experience and 1+ year of mobile development experience. I've worked on diverse projects, refining my skills in creating dynamic, responsive, animated, and user-friendly products across web and mobile.",
       // Experience
       "exp_subtitle": "Explore My",
       "experience_title": "Experience",
@@ -50,7 +50,7 @@ const resources = {
       "ach_cert_soon": "Certificate coming soon",
       "ach_ielts_title": "IELTS Academic",
       "ach_ielts_badge": "Band 7.5 · C1",
-      "ach_ielts_desc": "Achieved an overall band score of 7.5 in IELTS Academic, demonstrating C1 level English proficiency — tested by British Council & IDP.",
+      "ach_ielts_desc": "Overall band 7.5 in IELTS Academic (July 2026), C1 level English. Issued by British Council, IDP and Cambridge English.",
       "ach_sat_title": "SAT Score Report",
       "ach_sat_badge": "1440 / 1600 · 95th%",
       "ach_sat_desc": "Scored 1440 on the SAT (December 2025), placing in the 95th percentile — with a near-perfect 780 in Math (98th percentile).",
@@ -72,7 +72,8 @@ const resources = {
       "contact_subtitle": "Get in Touch",
       "contact_title": "Contact Me",
       // Footer
-      "footer_copyright": "Copyright © 2024 Akbarshoh Ismatov. All Rights Reserved.",
+      "footer_copyright": "Copyright © {{year}} Akbarshoh Ismatov. All Rights Reserved.",
+      "download_cv": "Download CV",
     }
   },
   ru: {
@@ -94,7 +95,7 @@ const resources = {
       "about_edu_label": "Образование",
       "about_edu_school1": "IT-Academy",
       "about_edu_school2": "Школа \"Мухаммад Аль-Хоразмий\"",
-      "about_bio": "Привет! Я увлечённый Full Stack-разработчик из Узбекистана, мне 17 лет. У меня 3+ года опыта в веб-разработке и 1+ год опыта в мобильной разработке. Я работал над разными проектами и создаю динамичные, адаптивные, анимированные и удобные продукты для web и mobile.",
+      "about_bio": "Привет! Я Акбаршох Исматов (Akbarshoh Ismatov, друзья зовут меня Акбар), увлечённый Full Stack-разработчик из Узбекистана, мне 17 лет. У меня 3+ года опыта в веб-разработке и 1+ год опыта в мобильной разработке. Я работал над разными проектами и создаю динамичные, адаптивные, анимированные и удобные продукты для web и mobile.",
       // Experience
       "exp_subtitle": "Мои навыки",
       "experience_title": "Опыт",
@@ -122,7 +123,7 @@ const resources = {
       "ach_cert_soon": "Сертификат скоро появится",
       "ach_ielts_title": "IELTS Academic",
       "ach_ielts_badge": "Балл 7.5 · C1",
-      "ach_ielts_desc": "Общий балл 7.5 по IELTS Academic — уровень C1 по английскому языку. Тестирование проведено British Council & IDP.",
+      "ach_ielts_desc": "Общий балл 7.5 по IELTS Academic (июль 2026), уровень английского C1. Выдан British Council, IDP и Cambridge English.",
       "ach_sat_title": "Результаты SAT",
       "ach_sat_badge": "1440 / 1600 · 95-й %",
       "ach_sat_desc": "Набрал 1440 баллов на SAT (декабрь 2025) — 95-й процентиль, с почти идеальным результатом 780 по математике (98-й процентиль).",
@@ -144,7 +145,8 @@ const resources = {
       "contact_subtitle": "Связаться",
       "contact_title": "Свяжитесь со мной",
       // Footer
-      "footer_copyright": "Авторские права © 2024 Акбаршох Исматов. Все права защищены.",
+      "footer_copyright": "Авторские права © {{year}} Акбаршох Исматов. Все права защищены.",
+      "download_cv": "Скачать CV",
     }
   },
   uz: {
@@ -166,7 +168,7 @@ const resources = {
       "about_edu_label": "Ta'lim",
       "about_edu_school1": "IT-Academy",
       "about_edu_school2": "\"Muhammad Al-Xorazmiy\" Maktabi",
-      "about_bio": "Salom! Men O'zbekistondan ishtiyoqli Full Stack dasturchiman, yoshim 17 da. Web dasturlash bo'yicha 3+ yil, mobile dasturlash bo'yicha esa 1+ yil tajribaga egaman. Turli loyihalarda ishlab, web va mobile uchun dinamik, moslashuvchan, animatsiyali va foydalanuvchiga qulay mahsulotlar yarataman.",
+      "about_bio": "Salom! Men Akbarshox Ismatov (Akbarshoh, do'stlarim uchun — Akbar), O'zbekistondan ishtiyoqli Full Stack dasturchiman, yoshim 17 da. Web dasturlash bo'yicha 3+ yil, mobile dasturlash bo'yicha esa 1+ yil tajribaga egaman. Turli loyihalarda ishlab, web va mobile uchun dinamik, moslashuvchan, animatsiyali va foydalanuvchiga qulay mahsulotlar yarataman.",
       // Experience
       "exp_subtitle": "Ko'nikmalarim",
       "experience_title": "Tajriba",
@@ -194,7 +196,7 @@ const resources = {
       "ach_cert_soon": "Sertifikat tez orada qo'shiladi",
       "ach_ielts_title": "IELTS Academic",
       "ach_ielts_badge": "Ball 7.5 · C1",
-      "ach_ielts_desc": "IELTS Academic bo'yicha umumiy ball 7.5 — C1 darajasidagi ingliz tili bilimi. British Council & IDP tomonidan sinovdan o'tkazilgan.",
+      "ach_ielts_desc": "IELTS Academic bo'yicha umumiy ball 7.5 (2026-yil iyul), ingliz tili C1 darajasi. British Council, IDP va Cambridge English tomonidan berilgan.",
       "ach_sat_title": "SAT Natijalari",
       "ach_sat_badge": "1440 / 1600 · 95-foiz",
       "ach_sat_desc": "SAT (dekabr 2025) da 1440 ball to'pladim — 95-persentil, matematikada 780 bilan deyarli mukammal natija (98-persentil).",
@@ -216,7 +218,8 @@ const resources = {
       "contact_subtitle": "Bog'lanish",
       "contact_title": "Men bilan aloqa",
       // Footer
-      "footer_copyright": "Mualliflik huquqi © 2024 Akbarshoh Ismatov. Barcha huquqlar himoyalangan.",
+      "footer_copyright": "Mualliflik huquqi © {{year}} Akbarshoh Ismatov. Barcha huquqlar himoyalangan.",
+      "download_cv": "CV yuklab olish",
     }
   }
 };
@@ -227,9 +230,54 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
+    supportedLngs: ['en', 'ru', 'uz'],
+    nonExplicitSupportedLngs: true,
+    detection: {
+      order: ['querystring', 'localStorage', 'navigator'],
+      lookupQuerystring: 'lang',
+      caches: ['localStorage'],
+    },
     interpolation: {
       escapeValue: false, // react already safes from xss
     }
   });
+
+// Keep <html lang> in sync for screen readers and search engines
+// Per-language <title>, description and canonical, so the ?lang=ru and
+// ?lang=uz versions get indexed under their own names (Акбаршох, Akbarshox).
+const SITE = 'https://akbarshoh-dev.uz/';
+const SEO = {
+  en: {
+    title: 'Akbarshoh Ismatov (Akbarshox, Akbar) — Full Stack & Mobile Developer',
+    description: 'Akbarshoh Ismatov (also Akbarshox or Akbar, Акбаршох Исматов) is a Full Stack and Mobile Developer from Uzbekistan building web apps with React and mobile apps with Flutter. Projects, experience and contact info.',
+  },
+  ru: {
+    title: 'Акбаршох Исматов (Akbarshoh Ismatov) — Full Stack и мобильный разработчик',
+    description: 'Акбаршох Исматов (Akbarshoh Ismatov, Акбар) — Full Stack и мобильный разработчик из Узбекистана: веб-приложения на React и мобильные приложения на Flutter. Проекты, опыт и контакты.',
+  },
+  uz: {
+    title: 'Akbarshox Ismatov (Akbarshoh) — Full Stack va mobil dasturchi',
+    description: "Akbarshox Ismatov (Akbarshoh, Akbar) — O'zbekistonlik Full Stack va mobil dasturchi: React'da veb-ilovalar va Flutter'da mobil ilovalar. Loyihalar, tajriba va aloqa.",
+  },
+};
+
+const setMeta = (selector, attr, value) => {
+  document.querySelector(selector)?.setAttribute(attr, value);
+};
+
+const syncLang = (lng) => {
+  const code = ['en', 'ru', 'uz'].includes((lng || '').slice(0, 2)) ? lng.slice(0, 2) : 'en';
+  const seo = SEO[code];
+  const url = code === 'en' ? SITE : `${SITE}?lang=${code}`;
+  document.documentElement.lang = code;
+  document.title = seo.title;
+  setMeta('meta[name="description"]', 'content', seo.description);
+  setMeta('meta[property="og:title"]', 'content', seo.title);
+  setMeta('meta[name="twitter:title"]', 'content', seo.title);
+  setMeta('meta[property="og:url"]', 'content', url);
+  setMeta('link[rel="canonical"]', 'href', url);
+};
+syncLang(i18n.resolvedLanguage || i18n.language);
+i18n.on('languageChanged', syncLang);
 
 export default i18n;

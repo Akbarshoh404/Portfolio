@@ -1,28 +1,42 @@
-import tetra from "../assets/tetra textile.jpg";
-import cambridge from "../assets/cambridge.png";
+import tetra from "../assets/tetra-textile.webp";
+import cambridge from "../assets/cambridge.webp";
 import edurate from "../assets/EduRate.png";
-import zakovat from "../assets/zakovat.png";
-import core from "../assets/core.png";
-import teenvision from "../assets/teenvision.png";
-import catloop from "../assets/mobileapps/catloop.png";
-import catris from "../assets/mobileapps/catris.png";
-import kardo from "../assets/mobileapps/kardo.png";
-import mathrow from "../assets/mobileapps/mathrow.png";
-import nerva from "../assets/mobileapps/nerva.png";
-import pavo from "../assets/mobileapps/pavo.png";
-import pulchi from "../assets/mobileapps/pulchi.png";
-import shiftball from "../assets/mobileapps/shiftball.png";
-import spinject from "../assets/mobileapps/spinject.jpg";
-import sudokitten from "../assets/mobileapps/sudokitten.png";
-import tictactoe from "../assets/mobileapps/tictactoe.png";
-import uybek from "../assets/mobileapps/uybek.png";
+import zakovat from "../assets/zakovat.webp";
+import core from "../assets/core.webp";
+import teenvision from "../assets/teenvision.webp";
+import catloop from "../assets/mobileapps/catloop.webp";
+import catris from "../assets/mobileapps/catris.webp";
+import kardo from "../assets/mobileapps/kardo.webp";
+import mathrow from "../assets/mobileapps/mathrow.webp";
+import nerva from "../assets/mobileapps/nerva.webp";
+import pavo from "../assets/mobileapps/pavo.webp";
+import pulchi from "../assets/mobileapps/pulchi.webp";
+import shiftball from "../assets/mobileapps/shiftball.webp";
+import spinject from "../assets/mobileapps/spinject.webp";
+import sudokitten from "../assets/mobileapps/sudokitten.webp";
+import tictactoe from "../assets/mobileapps/tictactoe.webp";
+import uybek from "../assets/mobileapps/uybek.webp";
 
 
-import brilliant from "../assets/brilliant.jpg"
-import kink from "../assets/kink.jpg"
+import brilliant from "../assets/brilliant.webp"
+import kink from "../assets/kink.webp"
 
 
 export const webProjects = [
+  {
+    id: 9,
+    title: "Sky Padel",
+    // TODO: add a screenshot (e.g. src/assets/skypadel.webp) and import it here.
+    img: null,
+    github: "",
+    demo: "https://skypadel.uz/",
+    description_en:
+      "An online court booking system for the Sky Padel club: a website in three languages, a Telegram bot and an admin panel, with deposits paid online through Payme.",
+    description_ru:
+      "Онлайн-система бронирования кортов для клуба Sky Padel: сайт на трёх языках, Telegram-бот и админ-панель, с онлайн-предоплатой через Payme.",
+    description_uz:
+      "Sky Padel klubi uchun onlayn kort bron qilish tizimi: uch tilli sayt, Telegram bot va admin panel, Payme orqali onlayn oldindan to'lov bilan.",
+  },
   {
     id: 1,
     title: "Tetra Textile",

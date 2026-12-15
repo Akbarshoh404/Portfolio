@@ -2,29 +2,138 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/logo.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>Akbarshoh Ismatov (Akbarshox, Akbar) — Full Stack & Mobile Developer</title>
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Akbarshoh Ismatov (also Akbarshox or Akbar, Акбаршох Исматов) is a Full Stack and Mobile Developer from Uzbekistan building web apps with React and mobile apps with Flutter. Projects, experience and contact info."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo.jpg" />
+    <meta name="author" content="Akbarshoh Ismatov" />
+    <!-- Google ignores keywords; Yandex and Bing still read them a little -->
+    <meta
+      name="keywords"
+      content="Akbarshoh Ismatov, Akbarshox Ismatov, Akbarshokh Ismatov, Akbarshoh, Akbarshox, Akbar Ismatov, Akb, Ismatov, Ismatov Akbarshoh, Акбаршох Исматов, Акбаршох, Akbarshoh developer, Uzbekistan developer, React developer, Flutter developer"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://akbarshoh-dev.uz/" />
+    <link rel="alternate" hreflang="en" href="https://akbarshoh-dev.uz/" />
+    <link rel="alternate" hreflang="ru" href="https://akbarshoh-dev.uz/?lang=ru" />
+    <link rel="alternate" hreflang="uz" href="https://akbarshoh-dev.uz/?lang=uz" />
+    <link rel="alternate" hreflang="x-default" href="https://akbarshoh-dev.uz/" />
+
+    <!-- Open Graph (Telegram, LinkedIn, Facebook previews) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Akbarshoh.dev" />
+    <meta property="og:url" content="https://akbarshoh-dev.uz/" />
+    <meta property="og:title" content="Akbarshoh Ismatov (Akbarshox, Akbar) — Full Stack & Mobile Developer" />
+    <meta
+      property="og:description"
+      content="Web apps with React, mobile apps with Flutter. Projects, experience and contact info."
+    />
+    <meta property="og:image" content="https://akbarshoh-dev.uz/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Akbarshoh Ismatov — Full Stack & Mobile Developer" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="uz_UZ" />
+    <meta property="profile:first_name" content="Akbarshoh" />
+    <meta property="profile:last_name" content="Ismatov" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Akbarshoh Ismatov (Akbarshox, Akbar) — Full Stack & Mobile Developer" />
+    <meta
+      name="twitter:description"
+      content="Web apps with React, mobile apps with Flutter. Projects, experience and contact info."
+    />
+    <meta name="twitter:image" content="https://akbarshoh-dev.uz/og-image.jpg" />
+
+    <!-- Icons & PWA -->
+    <link rel="icon" href="%PUBLIC_URL%/logo.ico" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Fonts: preconnect + non-blocking stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-      crossorigin="anonymous"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
     />
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-      crossorigin="anonymous"
-    ></script>
-    <title>Mr.Akbarshokh</title>
+
+    <!-- Apply saved/system theme before first paint (no white flash in dark mode) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          var r = document.documentElement;
+          r.setAttribute("data-theme", t);
+          if (t === "dark") r.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured data: tells Google who this site is about -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Akbarshoh Ismatov",
+        "alternateName": ["Akbarshoh.dev", "Akbarshox Ismatov", "Akbar Ismatov", "Акбаршох Исматов"],
+        "url": "https://akbarshoh-dev.uz/"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://akbarshoh-dev.uz/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Akbarshoh Ismatov",
+          "alternateName": [
+            "Akbarshox Ismatov",
+            "Akbarshokh Ismatov",
+            "Akbar Ismatov",
+            "Ismatov Akbarshoh",
+            "Akbarshoh",
+            "Akbarshox",
+            "Akbar",
+            "Akb",
+            "Акбаршох Исматов",
+            "Исматов Акбаршох",
+            "Akbarshoh404",
+            "akbarshohi"
+          ],
+          "givenName": "Akbarshoh",
+          "familyName": "Ismatov",
+          "jobTitle": "Full Stack & Mobile Developer",
+          "email": "mailto:ismatov2009akb@gmail.com",
+          "url": "https://akbarshoh-dev.uz/",
+          "image": "https://akbarshoh-dev.uz/og-image.jpg",
+          "nationality": { "@type": "Country", "name": "Uzbekistan" },
+          "knowsAbout": ["React", "Next.js", "JavaScript", "TypeScript", "React Native", "Flutter", "Node.js", "PostgreSQL", "Web Development", "Mobile Development"],
+          "sameAs": [
+            "https://github.com/Akbarshoh404",
+            "https://www.linkedin.com/in/akbarshoh-ismatov-4179b52a8/",
+            "https://t.me/akbarshohi"
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      Akbarshoh Ismatov (Akbarshox, Akbar, Акбаршох Исматов) — Full Stack & Mobile Developer from Uzbekistan. Enable JavaScript to view the portfolio,
+      or find me on <a href="https://github.com/Akbarshoh404">GitHub</a> and
+      <a href="https://www.linkedin.com/in/akbarshoh-ismatov-4179b52a8/">LinkedIn</a>.
+    </noscript>
     <div id="root"></div>
   </body>
 </html>

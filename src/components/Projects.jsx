@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 
 const fadeIn = (direction, type, delay, duration) => ({
   hidden: {
-    x: direction === "left" ? 100 : direction === "right" ? -100 : 0,
-    y: direction === "up" ? 100 : direction === "down" ? -100 : 0,
+    x: direction === "left" ? 30 : direction === "right" ? -30 : 0,
+    y: direction === "up" ? 30 : direction === "down" ? -30 : 0,
     opacity: 0,
   },
   show: {
@@ -34,15 +34,18 @@ const Projects = () => {
 
   return (
     <section id="projects">
-      <motion.div variants={fadeIn("up", "tween", 0.2, 1)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
+      <motion.div variants={fadeIn("up", "tween", 0, 0.6)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
         <p className="section__text__p1">{t("browse_recent")}</p>
-        <h1 className="title">{t("projects_title")}</h1>
+        <h2 className="title">{t("projects_title")}</h2>
       </motion.div>
       
-      <div className="project-tabs">
+      <div className="project-tabs" role="tablist" aria-label={t("projects_title")}>
         <button 
           className={`tab-btn clickable ${activeTab === "web" ? "active" : ""}`} 
           onClick={() => setActiveTab("web")}
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "web"}
           style={{ position: "relative" }}
         >
           {activeTab === "web" && (
@@ -57,6 +60,9 @@ const Projects = () => {
         <button 
           className={`tab-btn clickable ${activeTab === "mobile" ? "active" : ""}`} 
           onClick={() => setActiveTab("mobile")}
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "mobile"}
           style={{ position: "relative" }}
         >
           {activeTab === "mobile" && (
@@ -78,37 +84,43 @@ const Projects = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.25 }}
           >
             {projects.map((project, index) => (
               <motion.div 
                 className="details-container color-container project-card card-hover" 
                 key={project.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                whileHover={{ y: -8, scale: 1.01 }}
+                transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.05, ease: [0.16, 1, 0.3, 1] }}
               >
                 <div className={`project-picture ${isMobileTab ? "project-picture-logo" : ""}`}>
                   {project.img ? (
-                    <img src={project.img} alt={project.title} className={`project-img ${isMobileTab ? "project-logo-img" : ""}`} />
+                    <img
+                      src={project.img}
+                      alt={isMobileTab ? `${project.title} app icon` : `${project.title} website screenshot`}
+                      className={`project-img ${isMobileTab ? "project-logo-img" : ""}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={isMobileTab ? 180 : 334}
+                      height={isMobileTab ? 180 : 250}
+                    />
                   ) : (
-                    <div className="project-img project-img-placeholder" aria-label={`${project.title} preview`}>
+                    <div className="project-img project-img-placeholder" role="img" aria-label={`${project.title} preview`}>
                       <span>{project.title}</span>
                     </div>
                   )}
                 </div>
-                <h2 className="experience-sub-title project-title">{project.title}</h2>
+                <h3 className="experience-sub-title project-title">{project.title}</h3>
                 {getDescription(project) && <p className="project-desc">{getDescription(project)}</p>}
                 <div className="btn-container">
                   {project.github ? (
                     <motion.a 
                       href={project.github} 
                       target="_blank" 
-                      rel="noreferrer" 
+                      rel="noopener noreferrer" 
                       className="btn btn-color-2 project-btn clickable"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
+                      whileTap={{ scale: 0.96 }}
                     >
                       {t("github")}
                     </motion.a>
@@ -122,10 +134,9 @@ const Projects = () => {
                       <motion.a 
                         href={project.playMarket} 
                         target="_blank" 
-                        rel="noreferrer" 
+                        rel="noopener noreferrer" 
                         className="btn btn-color-2 project-btn clickable"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        whileTap={{ scale: 0.96 }}
                       >
                         {t("play_market")}
                       </motion.a>
@@ -139,10 +150,9 @@ const Projects = () => {
                       <motion.a 
                         href={project.demo} 
                         target="_blank" 
-                        rel="noreferrer" 
+                        rel="noopener noreferrer" 
                         className="btn btn-color-2 project-btn clickable"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        whileTap={{ scale: 0.96 }}
                       >
                         {t("live_demo")}
                       </motion.a>

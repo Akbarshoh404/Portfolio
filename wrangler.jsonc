@@ -1,0 +1,14 @@
+{
+  // Cloudflare Worker that serves the static React build.
+  // Build: CI=false npm run build   Deploy: npx wrangler deploy
+  "name": "akbarshoh-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./build",
+    // Unknown paths get index.html instead of a 404 (React handles routing)
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

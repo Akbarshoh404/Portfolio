@@ -1,6 +1,6 @@
 
 import React from "react";
-import pic8 from "../assets/checkmark.png";
+import pic8 from "../assets/checkmark.webp";
 import { experienceData } from "../data/experience";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -16,7 +16,7 @@ const Experience = () => {
         transition={{ duration: 0.6 }}
       >
         <p className="section__text__p1">{t("exp_subtitle")}</p>
-        <h1 className="title">{t("experience_title")}</h1>
+        <h2 className="title">{t("experience_title")}</h2>
       </motion.div>
       <div className="experience-details-container">
         {experienceData.map((category, index) => (
@@ -27,9 +27,8 @@ const Experience = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, delay: index * 0.12 }}
-            whileHover={{ y: -6, scale: 1.01 }}
           >
-            <h2 className="experience-sub-title">{t(category.category)}</h2>
+            <h3 className="experience-sub-title">{t(category.category)}</h3>
             <div className="article-container">
               {category.skills.map((skill, i) => (
                 <motion.article 
@@ -38,9 +37,9 @@ const Experience = () => {
                   whileHover={{ x: 4 }}
                   transition={{ type: "spring", stiffness: 400 }}
                 >
-                  <img src={pic8} alt="Experience icon" className="icon" />
+                  <img src={pic8} alt="" className="icon" width="32" height="32" loading="lazy" decoding="async" />
                   <div className="experience-item__content">
-                    <h3 className="experience-item__title">{skill.name}</h3>
+                    <h4 className="experience-item__title">{skill.name}</h4>
                     <p>{t(skill.level)}</p>
                   </div>
                 </motion.article>

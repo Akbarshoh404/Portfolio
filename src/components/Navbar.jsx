@@ -1,32 +1,35 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { handleAnchorClick } from "../utils/scrollTo";
 
-function LanguageSwitcher({ currentLang, onSelectLang }) {
-  const languages = [
-    { code: "en", label: "EN" },
-    { code: "ru", label: "RU" },
-    { code: "uz", label: "UZ" },
-  ];
+const SECTIONS = ["about", "experience", "projects", "achievements", "contact"];
+const LANGUAGES = [
+  { code: "en", label: "EN", name: "English" },
+  { code: "ru", label: "RU", name: "Русский" },
+  { code: "uz", label: "UZ", name: "O'zbekcha" },
+];
 
+function LanguageSwitcher({ currentLang, onSelectLang, idPrefix }) {
   return (
-    <div className="doni-lang-switcher">
-      {languages.map((n) => {
+    <div className="doni-lang-switcher" role="group" aria-label="Language">
+      {LANGUAGES.map((n) => {
         const isCurrent = currentLang === n.code;
         return (
           <button
             key={n.code}
             type="button"
+            lang={n.code}
             onClick={() => onSelectLang(n.code)}
-            aria-label={`Switch to ${n.label}`}
+            aria-label={n.name}
             aria-pressed={isCurrent}
             className="doni-lang-btn clickable"
           >
             {isCurrent && (
               <motion.span
-                layoutId="language-pill"
+                layoutId={`${idPrefix}-language-pill`}
                 className="doni-lang-pill"
-                transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                transition={{ type: "spring", damping: 28, stiffness: 380 }}
               />
             )}
             <span className={`doni-lang-label ${isCurrent ? "active" : ""}`}>
@@ -41,256 +44,199 @@ function LanguageSwitcher({ currentLang, onSelectLang }) {
 
 function ThemeToggle({ theme, toggleTheme }) {
   const isDark = theme === "dark";
-
   return (
     <button
       type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-      className="doni-theme-toggle clickable"
+      className={`doni-theme-toggle clickable ${isDark ? "is-dark" : ""}`}
     >
-      <motion.span
-        className="doni-theme-knob"
-        animate={{ 
-          x: isDark ? 22 : 0,
-          rotate: isDark ? 360 : 0
-        }}
-        transition={{ type: "spring", damping: 22, stiffness: 280 }}
-      >
-        <span style={{ display: "inline-block", fontSize: "11px", lineHeight: 1 }}>
-          {isDark ? "☾" : "☀"}
-        </span>
-      </motion.span>
+      <span className="doni-theme-knob" aria-hidden="true">
+        {isDark ? "☾" : "☀"}
+      </span>
     </button>
   );
 }
+
+const getInitialTheme = () => {
+  const saved = localStorage.getItem("theme");
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+  const [theme, setTheme] = useState(getInitialTheme);
+  const headerRef = useRef(null);
   const { scrollY } = useScroll();
 
-  // Keep theme synced with document
+  // Theme -> document + persisted + browser UI colour
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    const root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    root.classList.toggle("dark", theme === "dark");
     localStorage.setItem("theme", theme);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#0a0a0a" : "#ffffff");
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
-
-  // Ultra-smooth scroll detection with hysteresis to eliminate flicker
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 45 && !isScrolled) {
-      setIsScrolled(true);
-    } else if (latest < 20 && isScrolled) {
-      setIsScrolled(false);
-    }
+  // One scroll source (framer batches it per frame). Hysteresis avoids flicker.
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setIsScrolled((prev) => (prev ? y > 20 : y > 45));
   });
 
-  // Also sync with Lenis scroll if available for 0ms latency
+  // Scroll spy: highlight the section crossing the upper third of the viewport
   useEffect(() => {
-    if (!window.lenis) return;
-    const onLenisScroll = ({ scroll }) => {
-      if (scroll > 45 && !isScrolled) {
-        setIsScrolled(true);
-      } else if (scroll < 20 && isScrolled) {
-        setIsScrolled(false);
-      }
-    };
-    window.lenis.on("scroll", onLenisScroll);
-    return () => {
-      window.lenis?.off("scroll", onLenisScroll);
-    };
-  }, [isScrolled]);
-
-  // Section spy to softly highlight active link
-  useEffect(() => {
-    const sections = ["about", "experience", "projects", "achievements", "contact"];
-    const handleScrollSpy = () => {
-      const scrollPos = (window.lenis ? window.lenis.scroll : window.scrollY) + 160;
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i]);
-          return;
-        }
-      }
-      if ((window.lenis ? window.lenis.scroll : window.scrollY) < 180) {
-        setActiveSection("");
-      }
-    };
-
-    window.addEventListener("scroll", handleScrollSpy, { passive: true });
-    return () => window.removeEventListener("scroll", handleScrollSpy);
+    const visible = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
+        const current = SECTIONS.find((id) => visible.get(id));
+        setActiveSection(current || "");
+      },
+      { rootMargin: "-35% 0px -60% 0px" }
+    );
+    SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
+  // Close the mobile menu on Escape, outside tap, or when widening to desktop
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsMenuOpen(false);
+    const onPointer = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) setIsMenuOpen(false);
+    };
+    const mq = window.matchMedia("(min-width: 901px)");
+    const onMq = (e) => e.matches && setIsMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [isMenuOpen]);
+
   const currentLang =
-    ["en", "ru", "uz"].find((code) => i18n.language?.startsWith(code)) || "en";
+    LANGUAGES.find((l) => i18n.language?.startsWith(l.code))?.code || "en";
 
-  const changeLanguage = (code) => {
-    i18n.changeLanguage(code);
-  };
+  const navLinks = SECTIONS.map((id) => ({
+    id,
+    href: `#${id}`,
+    label: t(`nav_${id}`),
+  }));
 
-  const navLinks = [
-    { href: "#about", id: "about", label: t("nav_about") },
-    { href: "#experience", id: "experience", label: t("nav_experience") },
-    { href: "#projects", id: "projects", label: t("nav_projects") },
-    { href: "#achievements", id: "achievements", label: t("nav_achievements") },
-    { href: "#contact", id: "contact", label: t("nav_contact") },
-  ];
-
-  // Silky smooth scroll navigation via Lenis
-  const handleScrollTo = (href) => (e) => {
-    e.preventDefault();
-    setIsMenuOpen(false);
-    if (href === "#top" || href === "#profile") {
-      if (window.lenis) {
-        window.lenis.scrollTo(0, { duration: 1.1 });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    } else {
-      const el = document.querySelector(href);
-      if (el) {
-        if (window.lenis) {
-          window.lenis.scrollTo(el, { offset: -70, duration: 1.1 });
-        } else {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    }
-  };
-
-  const isDark = theme === "dark";
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="doni-header">
-      <motion.nav
-        className="doni-nav"
-        initial={false}
-        animate={{
-          maxWidth: isScrolled ? "820px" : "1024px",
-          borderRadius: isScrolled ? "9999px" : "0px",
-          backgroundColor: isScrolled
-            ? isDark
-              ? "rgba(18, 18, 16, 0.78)"
-              : "rgba(255, 255, 255, 0.78)"
-            : "rgba(0, 0, 0, 0)",
-          borderColor: isScrolled
-            ? isDark
-              ? "rgba(255, 255, 255, 0.12)"
-              : "rgba(0, 0, 0, 0.08)"
-            : "rgba(0, 0, 0, 0)",
-          boxShadow: isScrolled
-            ? isDark
-              ? "0 12px 35px -10px rgba(0, 0, 0, 0.6)"
-              : "0 8px 30px -12px rgba(0, 0, 0, 0.14)"
-            : "0 0 0 0 rgba(0, 0, 0, 0)",
-          paddingTop: isScrolled ? "0.55rem" : "0.75rem",
-          paddingBottom: isScrolled ? "0.55rem" : "0.75rem",
-        }}
-        transition={{
-          duration: 0.42,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        style={{
-          willChange: "max-width, border-radius, background-color, border-color, box-shadow, padding",
-        }}
+    <header className="doni-header" ref={headerRef}>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <nav
+        className={`doni-nav ${isScrolled ? "is-scrolled" : ""}`}
+        aria-label="Main navigation"
       >
-        {/* Left: Clean Minimalist Text Logo */}
         <a
           href="#profile"
-          onClick={handleScrollTo("#profile")}
+          onClick={handleAnchorClick("#profile", closeMenu)}
           className="doni-logo-text-link clickable"
           aria-label="Akbarshoh Ismatov — back to top"
         >
           Akbarshoh<span className="doni-logo-dot">.dev</span>
         </a>
 
-        {/* Center: Desktop navigation links */}
-        <div className="doni-links-desktop">
+        <ul className="doni-links-desktop">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={handleScrollTo(link.href)}
-                className={`doni-link clickable ${isActive ? "active" : ""}`}
-              >
-                {link.label}
-              </a>
+              <li key={link.id}>
+                <a
+                  href={link.href}
+                  onClick={handleAnchorClick(link.href)}
+                  className={`doni-link clickable ${isActive ? "active" : ""}`}
+                  aria-current={isActive ? "location" : undefined}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="doni-link-pill"
+                      transition={{ type: "spring", damping: 30, stiffness: 380 }}
+                    />
+                  )}
+                  <span className="doni-link-label">{link.label}</span>
+                </a>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        {/* Right: Controls */}
         <div className="doni-controls">
           <div className="doni-lang-desktop">
             <LanguageSwitcher
+              idPrefix="desktop"
               currentLang={currentLang}
-              onSelectLang={changeLanguage}
+              onSelectLang={(code) => i18n.changeLanguage(code)}
             />
           </div>
-          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
-
-          {/* Mobile hamburger toggle */}
+          <ThemeToggle
+            theme={theme}
+            toggleTheme={() => setTheme((p) => (p === "dark" ? "light" : "dark"))}
+          />
           <button
             type="button"
-            className="doni-burger-btn clickable"
+            className={`doni-burger-btn clickable ${isMenuOpen ? "open" : ""}`}
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
-            <motion.span
-              className="doni-burger-bar"
-              animate={{ rotate: isMenuOpen ? 45 : 0, y: isMenuOpen ? 3.5 : 0 }}
-              transition={{ type: "spring", damping: 22, stiffness: 300 }}
-            />
-            <motion.span
-              className="doni-burger-bar"
-              animate={{ rotate: isMenuOpen ? -45 : 0, y: isMenuOpen ? -3.5 : 0 }}
-              transition={{ type: "spring", damping: 22, stiffness: 300 }}
-            />
+            <span className="doni-burger-bar" />
+            <span className="doni-burger-bar" />
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Mobile menu dropdown with spring animation */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ type: "spring", damping: 25, stiffness: 320 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="doni-mobile-dropdown"
           >
-            {navLinks.map((link, idx) => {
-              const isActive = activeSection === link.id;
-              return (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleScrollTo(link.href)}
-                  className={`doni-mobile-link clickable ${isActive ? "active" : ""}`}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.04 }}
-                >
-                  {link.label}
-                </motion.a>
-              );
-            })}
+            <ul>
+              {navLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    onClick={handleAnchorClick(link.href, closeMenu)}
+                    className={`doni-mobile-link clickable ${
+                      activeSection === link.id ? "active" : ""
+                    }`}
+                    aria-current={activeSection === link.id ? "location" : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <div className="doni-mobile-lang-wrap">
               <LanguageSwitcher
+                idPrefix="mobile"
                 currentLang={currentLang}
-                onSelectLang={changeLanguage}
+                onSelectLang={(code) => i18n.changeLanguage(code)}
               />
             </div>
           </motion.div>

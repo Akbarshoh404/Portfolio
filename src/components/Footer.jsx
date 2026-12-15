@@ -1,23 +1,27 @@
-
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { handleAnchorClick } from "../utils/scrollTo";
+
+const SECTIONS = ["about", "experience", "projects", "achievements", "contact"];
 
 const Footer = () => {
   const { t } = useTranslation();
   return (
     <footer>
-      <nav>
+      <nav aria-label="Footer navigation">
         <div className="nav-links-container">
           <ul className="nav-links">
-            <li><a href="#about">{t("nav_about")}</a></li>
-            <li><a href="#experience">{t("nav_experience")}</a></li>
-            <li><a href="#projects">{t("nav_projects")}</a></li>
-            <li><a href="#achievements">{t("nav_achievements")}</a></li>
-            <li><a href="#contact">{t("nav_contact")}</a></li>
+            {SECTIONS.map((id) => (
+              <li key={id}>
+                <a href={`#${id}`} onClick={handleAnchorClick(`#${id}`)}>
+                  {t(`nav_${id}`)}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </nav>
-      <p>{t("footer_copyright")}</p>
+      <p>{t("footer_copyright", { year: new Date().getFullYear() })}</p>
     </footer>
   );
 };

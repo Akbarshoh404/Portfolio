@@ -1,7 +1,7 @@
 
 import React from "react";
-import pic5 from "../assets/experience.png";
-import pic6 from "../assets/education.png";
+import pic5 from "../assets/experience.webp";
+import pic6 from "../assets/education.webp";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 
@@ -16,7 +16,7 @@ const About = () => {
         transition={{ duration: 0.6 }}
       >
         <p className="section__text__p1">{t("about_subtitle")}</p>
-        <h1 className="title">{t("about_title")}</h1>
+        <h2 className="title">{t("about_title")}</h2>
       </motion.div>
       <div className="section-container">
         <div className="about-details-container">
@@ -27,9 +27,8 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              whileHover={{ y: -6, scale: 1.02 }}
             >
-              <img src={pic5} alt="Experience icon" className="icon" />
+              <img src={pic5} alt="" className="icon" width="32" height="32" loading="lazy" decoding="async" />
               <h3>{t("about_exp_label")}</h3>
               <p>{t("about_exp_value")} <br /> {t("about_exp_field")}</p>
             </motion.div>
@@ -39,9 +38,8 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ y: -6, scale: 1.02 }}
             >
-              <img src={pic6} alt="Education icon" className="icon" />
+              <img src={pic6} alt="" className="icon" width="32" height="32" loading="lazy" decoding="async" />
               <h3>{t("about_edu_label")}</h3>
               <p>{t("about_edu_school1")} <br /> {t("about_edu_school2")}</p>
             </motion.div>
